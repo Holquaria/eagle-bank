@@ -176,9 +176,9 @@ class AuthFlowTest {
     @Test
     void get_account_by_id_returns_200_for_owner_and_403_for_other_and_404_for_missing() throws Exception {
         // User A: signup + login
-        String aEmail = "a+" + java.util.UUID.randomUUID() + "@example.com";
+        String aEmail = "aaa" + java.util.UUID.randomUUID() + "@example.com";
         mvc.perform(post("/v1/users").contentType(MediaType.APPLICATION_JSON)
-                        .content(String.format("{\"email\":\"%s\",\"fullName\":\"A\",\"password\":\"Pass123456!\"}", aEmail)))
+                        .content(String.format("{\"email\":\"%s\",\"fullName\":\"Aaa\",\"password\":\"Pass123456!\"}", aEmail)))
                 .andExpect(status().isCreated());
         var aLogin = mvc.perform(post("/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content(String.format("{\"email\":\"%s\",\"password\":\"Pass123456!\"}", aEmail)))
@@ -197,9 +197,9 @@ class AuthFlowTest {
         String accountId = om.readTree(aAcct.getResponse().getContentAsString()).get("id").asText();
 
         // User B: signup + login
-        String bEmail = "b+" + java.util.UUID.randomUUID() + "@example.com";
+        String bEmail = "bbb" + java.util.UUID.randomUUID() + "@example.com";
         mvc.perform(post("/v1/users").contentType(MediaType.APPLICATION_JSON)
-                        .content(String.format("{\"email\":\"%s\",\"fullName\":\"B\",\"password\":\"Pass123456!\"}", bEmail)))
+                        .content(String.format("{\"email\":\"%s\",\"fullName\":\"Bbb\",\"password\":\"Pass123456!\"}", bEmail)))
                 .andExpect(status().isCreated());
         var bLogin = mvc.perform(post("/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content(String.format("{\"email\":\"%s\",\"password\":\"Pass123456!\"}", bEmail)))
