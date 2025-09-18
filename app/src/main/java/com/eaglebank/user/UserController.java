@@ -2,6 +2,7 @@ package com.eaglebank.user;
 
 import com.eaglebank.user.api.CreateUserRequest;
 import com.eaglebank.user.api.UserResponse;
+import com.eaglebank.user.api.UpdateUserRequest;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,8 +11,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.net.URI;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/v1/users")
@@ -63,5 +68,26 @@ public class UserController {
         return ResponseEntity.ok(new UserResponse(
                 me.getId(), me.getEmail(), me.getFullName(), me.getCreatedAt()
         ));
+    }
+
+    @PatchMapping("/{userId}")
+    public ResponseEntity<UserResponse> update(
+            @PathVariable UUID userId,
+            @Valid @RequestBody UpdateUserRequest req,
+            @org.springframework.security.core.annotation.AuthenticationPrincipal
+            org.springframework.security.core.userdetails.UserDetails principal
+    ) {
+        var resp = service.update(userId, principal.getUsername(), req);
+        return ResponseEntity.ok(resp);
+    }
+
+    @DeleteMapping("/{userId}")
+    public ResponseEntity<Void> delete(
+            @PathVariable UUID userId,
+            @org.springframework.security.core.annotation.AuthenticationPrincipal
+            org.springframework.security.core.userdetails.UserDetails principal
+    ) {
+        service.delete(userId, principal.getUsername());
+        return ResponseEntity.noContent().build(); // 204
     }
 }

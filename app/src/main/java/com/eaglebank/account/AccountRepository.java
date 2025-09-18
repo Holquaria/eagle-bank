@@ -10,4 +10,5 @@ public interface AccountRepository extends JpaRepository<Account, UUID> {
     List<Account> findByOwner_Id(UUID ownerId);
     Optional<Account> findByIdAndOwner_Id(UUID id, UUID ownerId);
     boolean existsByAccountNumber(String accountNumber);
+    boolean existsByOwner_Id(java.util.UUID ownerId);
 }

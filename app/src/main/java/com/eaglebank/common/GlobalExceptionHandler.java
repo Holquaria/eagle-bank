@@ -1,12 +1,13 @@
 package com.eaglebank.common;
 
 import com.eaglebank.user.EmailAlreadyInUseException;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.dao.DataIntegrityViolationException;
 import com.eaglebank.transaction.InsufficientFundsException;
 import org.springframework.dao.OptimisticLockingFailureException;
+import com.eaglebank.user.UserHasAccountsException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -68,6 +69,15 @@ public class GlobalExceptionHandler {
         pd.setTitle("Conflict");
         pd.setDetail("The resource was modified by another request. Please retry.");
         pd.setType(java.net.URI.create("https://api.eaglebank/errors/optimistic-conflict"));
+        return pd;
+    }
+
+    @ExceptionHandler(UserHasAccountsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ProblemDetail handleUserHasAccounts(UserHasAccountsException ex) {
+        var pd = ProblemDetail.forStatus(HttpStatus.CONFLICT);
+        pd.setTitle("Conflict");
+        pd.setDetail(ex.getMessage());
         return pd;
     }
 }
