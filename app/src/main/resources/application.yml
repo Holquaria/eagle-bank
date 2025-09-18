@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:eaglebank;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update        # dev only; use 'validate' with migrations in prod
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true           # dev-only; disable in prod
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+jwt:
+  issuer: eaglebank
+  secret: ${JWT_SECRET:dev-only-please-change-this-32+chars-long-secret-key}
+  expirationMinutes: 60
+
+logging:
+  level:
+    root: INFO
+    com.eaglebank: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: DEBUG    # turn to INFO when not debugging
+    org.hibernate.SQL: INFO
+    org.hibernate.orm.jdbc.bind: TRACE     # very chatty; disable if noisy
