@@ -1,0 +1,9 @@
+plugins {
+    id 'com.gradle.enterprise' version '3.16.2' apply false // (optional if you have it)
+}
+
+allprojects {
+    group = 'com.eaglebank'
+    version = '0.0.1-SNAPSHOT'
+    repositories { mavenCentral() }
+}
